@@ -1,0 +1,30 @@
+<!-- Hero Section -->
+<div class="bg-dark text-light text-center py-5 mb-4">
+  <h1 class="display-4">Welcome to MyMovies</h1>
+  <p class="lead">Discover top-rated movies and trending hits</p>
+  <button class="btn btn-primary btn-lg">Explore Now</button>
+</div>
+
+<!-- Movies Grid -->
+<div class="container">
+  <h2 class="mb-4">Top Movies</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+   @for (movie of dummyMovies; track $index) {
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img  [src]=" movie.images"  class="card-img-top" alt="Movie poster" />
+          <div class="card-body">
+            <h5 class="card-title">{{ movie.title }}</h5>
+            <p class="card-text text-truncate">{{ movie.description }}</p>
+          </div>
+          <div
+            class="card-footer d-flex justify-content-between align-items-center"
+          >
+            <small class="text-muted">{{ movie.brand }}</small>
+            <span class="badge bg-warning text-dark">{{ movie.rating.toFixed(1) }}⭐</span>
+          </div>
+        </div>
+      </div>
+   }
+  </div>
+</div>

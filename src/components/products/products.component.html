@@ -1,0 +1,18 @@
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Product 1 -->
+    @for (product of list_of_products; track $index) {
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <img [src]="product.image" alt="" />
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ product.title }}</h5>
+          <p class="card-text text-muted">{{ product.price }}$</p>
+          <p class="fw-bold text-success"></p>
+          <button class="btn btn-info">Add To Favorite</button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
